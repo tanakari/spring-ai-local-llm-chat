@@ -29,4 +29,47 @@ customElements.whenDefined('deep-chat').then(() => {
   };
 
   chat.connect = { url: '/api/chat', method: 'POST' };
+  chat.requestBodyLimits = { maxMessages: 1 };
+  const imageFiles = { maxNumberOfFiles: 1, acceptedFormats: '.png,.jpg,.jpeg' };
+
+  // 見た目の設定はここにまとめる。
+  const fontSize = '14px';
+  const colors = { background: '#fff', ai: '#fafbfd', border: '#c9d0dc', text: '#202331', input: '#1d3f8f', user: '#3b6fd4' };
+  // アイコンとクリック領域（container）は同じ大きさにそろえる。
+  const imageIcon = { width: '2.2rem', height: '3rem' };
+  const submitIcon = { width: '1.8rem', height: '2rem' };
+  chat.chatStyle = { backgroundColor: colors.background };
+  // 本文の太字は通常の太さにし、見出しだけ太字にする。最後のメッセージの下に余白を確保する。
+  chat.auxiliaryStyle = `
+    .message-bubble strong, .message-bubble b { font-weight: normal; }
+    #messages .outer-message-container:last-child { margin-bottom: 24px; }
+  `;
+  chat.inputAreaStyle = { backgroundColor: colors.background };
+  chat.images = {
+    files: imageFiles,
+    button: {
+      styles: {
+        container: { default: imageIcon },
+        svg: { styles: { default: { ...imageIcon, insetInlineStart: '0', insetBlockEnd: '0' } } },
+      },
+    },
+  };
+  chat.messageStyles = {
+    default: {
+      shared: { bubble: { fontSize, lineHeight: '1.6', maxWidth: '75%', padding: '10px 14px', marginTop: '14px' } },
+      ai: { bubble: { backgroundColor: colors.ai, border: `1px solid ${colors.border}`, color: colors.text } },
+      user: { bubble: { backgroundColor: colors.user, color: '#fff' } },
+    },
+    loading: { message: { styles: { bubble: { padding: '1em 1.5em' } } } },
+  };
+  chat.submitButtonStyles = {
+    submit: {
+      container: { default: { ...submitIcon, margin: '4px', padding: '4px' } },
+      svg: { styles: { default: submitIcon } },
+    },
+  };
+  chat.textInput = {
+    placeholder: { text: '質問を入力してください' },
+    styles: { container: { marginBottom: '12px' }, text: { fontSize, padding: '8px' } },
+  };
 });

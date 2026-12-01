@@ -6,8 +6,9 @@
   <title>Local LLM Chat</title>
   <style>
     body { max-width: 800px; margin: 24px auto; padding: 0 16px; font: 16px/1.6 system-ui, sans-serif; color: #202331; background: #fff; }
-    h1 { font-size: 24px; }
-    .notice { padding: 12px; border: 1px solid #b7791f; background: #fff8e6; color: #633f0b; }
+    h1 { font-size: 24px; }    
+    .notice { line-height: 1.5; padding: 8px 12px; border: 1px solid #e6d3a3; background: #fffbf0; color: #6b4a14; border-radius: 8px; }
+    .attachment-hint { line-height: 1.5; margin-top: 8px; }
     deep-chat { display: block; box-sizing: border-box; width: 100%; height: 65vh; min-height: 320px; }
   </style>
   <script type="module" src="/lib/deep-chat/2.5.1/deepChat.bundle.js"></script>
@@ -15,13 +16,15 @@
 </head>
 <body>
   <h1>Local LLM Chat</h1>
-  <p class="notice">ローカルのテスト専用です。Deep Chat 2.5.1 には XSS の報告があります。本番利用・外部公開は避け、機密情報を入力したり、回答内の不審なリンクを開いたりしないでください。</p>
-  <p>PNG/JPEG画像を1枚（5MBまで）添付できます。モデルに送るのは今回の質問と画像だけです。</p>
-  <deep-chat id="chat" aria-label="モデルへの質問"
-    images='{"files":{"maxNumberOfFiles":1,"acceptedFormats":".png,.jpg,.jpeg"}}'
-    requestBodyLimits='{"maxMessages":1}'
-    textInput='{"placeholder":{"text":"質問を入力してください"}}'>
-  </deep-chat>
+  <p class="notice">
+    この画面はローカル環境での動作確認用です。<br>
+    Deep Chat 2.5.1にはXSSの脆弱性が報告されています。<br>
+    本番環境での利用や外部公開、機密情報の入力、回答内の不審なリンクへのアクセスはしないでください。
+  </p>
+  <p class="attachment-hint">
+    PNG/JPEG形式の画像を1枚（最大5MB）添付できます。
+  </p>
+  <deep-chat id="chat" aria-label="モデルへの質問"></deep-chat>
   <noscript>この画面を使うには JavaScript を有効にしてください。</noscript>
 </body>
 </html>
